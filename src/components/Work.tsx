@@ -32,7 +32,11 @@ export function Work() {
             ))}
           </ul>
 
-          <div className="work-preview col-span-4 col-start-9 hidden self-start lg:sticky lg:top-24 lg:block lg:h-[calc(100dvh-12rem)]">
+          {/* A sticky card taller than half the viewport cannot survive the end
+              of the list: it releases ~its own height before the grid does and
+              scrolls its image above the fold while the last rows are hovered.
+              32.5rem keeps it whole from the first row to the last. */}
+          <div className="work-preview col-span-4 col-start-9 hidden self-start lg:sticky lg:top-24 lg:block lg:h-[min(32.5rem,calc(50dvh+4.5rem))]">
             <div className="flex h-full flex-col border border-rule bg-plate">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -53,7 +57,7 @@ export function Work() {
                     <Still
                       item={project}
                       alt={project.still.alt}
-                      sizes="437px"
+                      sizes="(min-width: 1440px) 437px, calc((100vw - 416px) / 3 + 96px)"
                       className="relative h-full w-full object-contain"
                     />
                   </div>
@@ -138,7 +142,7 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
           <span key={tech}>{tech}</span>
         ))}
       </span>
-      <span className="num col-span-4 text-right text-[13px] @[512px]:col-span-1">{item.year}</span>
+      <span className="num col-span-6 text-right text-[13px] @[512px]:col-span-1">{item.year}</span>
 
       <Still
         item={item}
@@ -157,11 +161,16 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
     )
   }
 
+  const external = item.href.startsWith('http')
+
   return (
     <a
       href={item.href}
-      target={item.href.startsWith('http') ? '_blank' : undefined}
+      target={external ? '_blank' : undefined}
       rel="noreferrer"
+      /* The row is one link around ~200 characters of card copy, so name it by
+         the project alone; the arrow glyph that marks a new tab is not read out. */
+      aria-label={external ? `${item.title} (opens in a new tab)` : item.title}
       className={className}
       onMouseEnter={onEnter}
       onFocus={onEnter}

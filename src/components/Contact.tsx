@@ -1,10 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
 import { contact, identity } from '../data/content'
-import { useLocalTime } from '../hooks/useLocalTime'
+import { useClock } from '../hooks/useClock'
 import { Reveal, SectionMark } from './ui/Bits'
 
 export function Contact() {
-  const time = useLocalTime()
+  const time = useClock(identity.timezone)
   const [local, domain] = identity.email.split('@')
 
   return (

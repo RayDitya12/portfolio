@@ -8,6 +8,7 @@ export const identity = {
   roles: ['CS student', 'Game + AI tinkerer', 'Interface craft'],
   status: 'Open to internships — 2026',
   location: 'Malang, ID',
+  timezone: 'Asia/Jakarta',
   email: 'rayhann.dev@gmail.com',
 }
 

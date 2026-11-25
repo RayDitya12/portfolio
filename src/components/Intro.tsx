@@ -49,6 +49,10 @@ export function Intro() {
               height={cover.height}
               alt={cover.alt}
               fetchPriority="high"
+              /* The plate is display:none below lg, and an eager image inside it
+                 still gets fetched there. The head preload carries the desktop
+                 copy, so lazy only removes the phone download. */
+              loading="lazy"
               className="aspect-3/4 w-full object-cover"
             />
             <div className="flex items-baseline justify-between gap-4 border-t border-rule px-4 py-3">

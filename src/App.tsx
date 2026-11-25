@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { MotionConfig, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
@@ -14,6 +14,7 @@ export default function App() {
   useLenis()
   const theme = useTheme()
   const reduced = useReducedMotion() ?? false
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
@@ -39,31 +40,37 @@ export default function App() {
   }, [pointerX, pointerY, reduced])
 
   return (
-    <div className="relative">
-      <div className="grain" aria-hidden="true" />
+    <MotionConfig reducedMotion="user">
+      <div className="relative">
+        <div className="grain" aria-hidden="true" />
 
-      {!reduced && pointerSeen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
-          style={{ x: spotX, y: spotY }}
-          className="spotlight hidden md:block"
-          aria-hidden="true"
-        />
-      )}
+        {!reduced && pointerSeen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, ease: 'easeOut' }}
+            style={{ x: spotX, y: spotY }}
+            className="spotlight hidden md:block"
+            aria-hidden="true"
+          />
+        )}
 
-      <Header theme={theme} />
+        <Header theme={theme} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} />
 
-      <main className="relative z-10">
-        <Intro />
-        <Ticker />
-        <Work />
-        <About />
-        <Skills />
-      </main>
+        {/* The mobile menu covers the page without sitting above it in the DOM,
+            so the rest of the document has to stop taking focus and input. */}
+        <div inert={menuOpen}>
+          <main className="relative z-10">
+            <Intro />
+            <Ticker />
+            <Work />
+            <About />
+            <Skills />
+          </main>
 
-      <Contact />
-    </div>
+          <Contact />
+        </div>
+      </div>
+    </MotionConfig>
   )
 }

@@ -11,7 +11,8 @@
   --rule: #d8d6cd;
   --plate: #ebe9e2;
   --orange: #ef4d1b;
-  --orange-ink: #c23a08;
+  /* Dark enough to clear AA at 10.5px against --plate; #c23a08 measured 4.43:1. */
+  --orange-ink: #b83607;
   --blue: #2450e6;
   --glow: rgba(36, 80, 230, 0.16);
   --grain-alpha: 0.12;
@@ -68,7 +69,9 @@
     font-family: var(--font-sans);
     font-feature-settings: 'ss01', 'cv01';
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden makes body a scroll container, which is how the
+     work preview's position: sticky loses its reference on Safari. */
+  overflow-x: clip;
     transition:
       background-color 600ms var(--ease-glide),
       color 600ms var(--ease-glide);
@@ -107,7 +110,6 @@
    Measured advance for this string is 11.05em, hence 1376 / 11.05 ~= 7.6rem. */
 .mega-email {
   font-size: clamp(3.125rem, calc(8.9vw - 0.36rem), 7.6rem);
-  text-wrap: balance;
 }
 
 .headline {
@@ -134,7 +136,9 @@
   }
 }
 
-@container (min-width: 640px) {
+/* 620, not a round 640: the list column at a 1024px laptop is 629px wide, and
+   a 640 step would render those titles smaller than a 768px tablet's. */
+@container (min-width: 620px) {
   .work-title {
     font-size: 1.9rem;
   }
