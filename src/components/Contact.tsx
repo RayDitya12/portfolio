@@ -16,7 +16,7 @@ export function Contact() {
 
           <a
             href={`mailto:${identity.email}`}
-            className="display mega mega-email mt-4 block break-words text-fg transition-[color,transform] duration-500 ease-[var(--ease-glide)] hover:-translate-y-1 hover:text-orange"
+            className="display mega-email mt-4 block break-words text-fg transition-[color,transform] duration-500 ease-[var(--ease-glide)] hover:-translate-y-1 hover:text-orange"
           >
             {local}@<wbr />
             {domain}

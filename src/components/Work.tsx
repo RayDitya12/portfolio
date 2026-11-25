@@ -53,7 +53,7 @@ export function Work() {
                     <Still
                       item={project}
                       alt={project.still.alt}
-                      sizes="(min-width: 1024px) 437px, 100vw"
+                      sizes="437px"
                       className="relative h-full w-full object-contain"
                     />
                   </div>
