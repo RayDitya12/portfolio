@@ -1,13 +1,15 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { identity, intro } from '../data/content'
-import { Plate } from './ui/Bits'
 import { cn } from '../lib/cn'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+const cover = intro.cover
+
 export function Intro() {
   const ref = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion() ?? false
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const plateY = useTransform(scrollYProgress, [0, 1], [0, 120])
   const plateRotate = useTransform(scrollYProgress, [0, 1], [-6, 4])
@@ -35,11 +37,24 @@ export function Intro() {
         </h1>
 
         <motion.div
-          style={{ y: plateY, rotate: plateRotate }}
+          style={reduced ? undefined : { y: plateY, rotate: plateRotate }}
           className="col-span-10 col-start-3 hidden lg:col-span-4 lg:col-start-9 lg:block lg:self-center"
         >
           <div className="border border-rule bg-plate shadow-[var(--shadow)]">
-            <Plate duo={intro.cover.duo} label={intro.cover.caption} className="aspect-3/4 w-full" />
+            <img
+              src={cover.src}
+              srcSet={cover.srcSet}
+              sizes={cover.sizes}
+              width={cover.width}
+              height={cover.height}
+              alt={cover.alt}
+              fetchPriority="high"
+              /* The plate is display:none below lg, and an eager image inside it
+                 still gets fetched there. The head preload carries the desktop
+                 copy, so lazy only removes the phone download. */
+              loading="lazy"
+              className="aspect-3/4 w-full object-cover"
+            />
             <div className="flex items-baseline justify-between gap-4 border-t border-rule px-4 py-3">
               <span className="tag text-orange-ink">{intro.cover.label}</span>
               <span className="num text-[12px] text-fg-soft">{intro.cover.caption}</span>
@@ -64,13 +79,17 @@ export function Intro() {
 
         <div className="tag hidden items-end gap-2 text-fg-soft md:col-span-2 md:flex md:justify-end">
           Scroll
-          <motion.span
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="text-orange"
-          >
-            ↓
-          </motion.span>
+          {reduced ? (
+            <span className="text-orange">↓</span>
+          ) : (
+            <motion.span
+              animate={{ y: [0, 5, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="text-orange"
+            >
+              ↓
+            </motion.span>
+          )}
         </div>
       </div>
     </section>
@@ -93,11 +112,12 @@ function Line({
   trailingColor?: string
 }) {
   const words = text.split(' ')
+  const reduced = useReducedMotion() ?? false
 
   return (
     <motion.span
       className={cn('flex flex-wrap gap-x-[0.22em]', weight === 'medium' && 'font-medium text-fg-soft')}
-      initial="hidden"
+      initial={reduced ? false : 'hidden'}
       animate="show"
     >
       {words.map((word, index) => (

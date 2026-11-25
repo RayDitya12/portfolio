@@ -1,10 +1,11 @@
 import { ArrowUpRight } from 'lucide-react'
 import { contact, identity } from '../data/content'
-import { useLocalTime } from '../hooks/useLocalTime'
+import { useClock } from '../hooks/useClock'
 import { Reveal, SectionMark } from './ui/Bits'
 
 export function Contact() {
-  const time = useLocalTime()
+  const time = useClock(identity.timezone)
+  const [local, domain] = identity.email.split('@')
 
   return (
     <footer id="contact" className="relative overflow-hidden border-t border-rule pt-24 pb-8 md:pt-32">
@@ -15,9 +16,10 @@ export function Contact() {
 
           <a
             href={`mailto:${identity.email}`}
-            className="display mega mt-4 inline-block break-words text-fg transition-[color,transform] duration-500 ease-[var(--ease-glide)] hover:-translate-y-1 hover:text-orange"
+            className="display mega-email mt-4 block break-words text-fg transition-[color,transform] duration-500 ease-[var(--ease-glide)] hover:-translate-y-1 hover:text-orange"
           >
-            {identity.email}
+            {local}@<wbr />
+            {domain}
           </a>
 
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[13.5px] text-fg-soft">
@@ -57,7 +59,7 @@ function Social({ label, handle, href }: { label: string; handle: string; href: 
         {href && (
           <ArrowUpRight
             size={14}
-            className="opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+            className="row-glyph opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:opacity-100"
           />
         )}
       </span>

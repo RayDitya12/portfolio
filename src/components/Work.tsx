@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { projects, type Project } from '../data/content'
-import { Plate, Reveal, SectionMark } from './ui/Bits'
+import { Reveal, SectionMark } from './ui/Bits'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -23,8 +23,8 @@ export function Work() {
           <p className="tag text-fg-soft">Some of my works</p>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-12 gap-x-8 md:mt-16">
-          <ul className="col-span-12 lg:col-span-8">
+        <div className="mt-12 grid grid-cols-12 gap-x-4 lg:gap-x-8 md:mt-16">
+          <ul className="work-list col-span-12 lg:col-span-8">
             {projects.map((item, index) => (
               <li key={item.title}>
                 <Row item={item} onEnter={() => setActive(index)} />
@@ -32,8 +32,12 @@ export function Work() {
             ))}
           </ul>
 
-          <div className="col-span-4 col-start-9 hidden self-start lg:sticky lg:top-24 lg:block">
-            <div className="border border-rule bg-plate">
+          {/* A sticky card taller than half the viewport cannot survive the end
+              of the list: it releases ~its own height before the grid does and
+              scrolls its image above the fold while the last rows are hovered.
+              32.5rem keeps it whole from the first row to the last. */}
+          <div className="work-preview col-span-4 col-start-9 hidden self-start lg:sticky lg:top-24 lg:block lg:h-[min(32.5rem,calc(50dvh+4.5rem))]">
+            <div className="flex h-full flex-col border border-rule bg-plate">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={project.title}
@@ -41,8 +45,22 @@ export function Work() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.3, ease: EASE }}
+                  className="flex min-h-0 flex-1 flex-col"
                 >
-                  <Plate duo={project.duo} label={`${project.title} still`} className="aspect-4/5 w-full" />
+                  <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: `radial-gradient(125% 85% at 50% 42%, ${project.accent}30, transparent 68%)`,
+                      }}
+                    />
+                    <Still
+                      item={project}
+                      alt={project.still.alt}
+                      sizes="(min-width: 1440px) 437px, calc((100vw - 416px) / 3 + 96px)"
+                      className="relative h-full w-full object-contain"
+                    />
+                  </div>
 
                   <div className="flex items-baseline justify-between gap-4 border-t border-rule px-4 py-3">
                     <span className="tag text-orange-ink">{project.index}</span>
@@ -64,43 +82,73 @@ export function Work() {
   )
 }
 
+function Still({
+  item,
+  alt,
+  sizes,
+  className,
+}: {
+  item: Project
+  alt: string
+  sizes: string
+  className: string
+}) {
+  const base = `/work/${item.still.slug}`
+  return (
+    <img
+      src={`${base}-640.jpg`}
+      srcSet={`${base}-640.jpg 640w, ${base}-1280.jpg 1280w`}
+      sizes={sizes}
+      width={1280}
+      height={800}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={className}
+    />
+  )
+}
+
 function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
   const className =
-    'group grid grid-cols-12 items-baseline gap-x-4 gap-y-3 border-t border-rule py-5 transition-colors duration-500 last:border-b hover:bg-bg-deep/60 md:py-7'
+    'work-row group @container grid grid-cols-12 items-baseline gap-x-4 gap-y-3 border-t border-rule py-5 transition-colors duration-500 last:border-b hover:bg-bg-deep/60 md:py-7'
 
   const body = (
     <>
-      <span className="num tag col-span-2 text-fg-soft transition-colors duration-300 group-hover:text-orange-ink md:col-span-1">
+      <span className="num tag col-span-2 text-fg-soft transition-colors duration-300 group-hover:text-orange-ink @[512px]:col-span-1">
         {item.index}
       </span>
 
-      <div className="col-span-10 md:col-span-6">
-        <h3 className="display headline flex items-center gap-3">
-          <span className="transition-transform duration-500 ease-[var(--ease-glide)] group-hover:translate-x-2">
+      <div className="col-span-10 @[512px]:col-span-6">
+        <h3 className="work-title flex items-center gap-3">
+          <span className="min-w-0 break-words transition-transform duration-500 ease-[var(--ease-glide)] group-hover:translate-x-2">
             {item.title}
           </span>
-          {item.href && (
+          {item.href ? (
             <ArrowUpRight
               size={18}
-              className="shrink-0 text-orange opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="row-glyph shrink-0 text-orange opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
             />
+          ) : (
+            <span className="tag shrink-0 text-fg-soft">private</span>
           )}
         </h3>
         <p className="mt-2 max-w-[46ch] text-[13.5px] leading-relaxed text-fg-soft">{item.blurb}</p>
       </div>
 
-      <span className="tag col-span-6 text-fg-soft md:col-span-3">{item.kind}</span>
-      <span className="tag col-span-6 hidden text-fg-soft md:col-span-2 md:flex md:gap-2">
+      <span className="tag col-span-6 text-fg-soft @[512px]:col-span-2">{item.kind}</span>
+      <span className="tag col-span-6 hidden flex-wrap gap-x-2 text-fg-soft @[512px]:col-span-2 @[512px]:flex">
         {item.stack.slice(0, 2).map((tech) => (
           <span key={tech}>{tech}</span>
         ))}
       </span>
-      <span className="num col-span-4 text-right text-[13px] md:col-span-1">{item.year}</span>
+      <span className="num col-span-6 text-right text-[13px] @[512px]:col-span-1">{item.year}</span>
 
-      <Plate
-        duo={item.duo}
-        label={`${item.title} preview`}
-        className="col-span-12 mt-3 aspect-16/9 w-full lg:hidden"
+      <Still
+        item={item}
+        alt=""
+        sizes="(min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)"
+        className="work-still col-span-12 mt-3 aspect-16/10 w-full object-cover lg:hidden"
       />
     </>
   )
@@ -113,11 +161,16 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
     )
   }
 
+  const external = item.href.startsWith('http')
+
   return (
     <a
       href={item.href}
-      target={item.href.startsWith('http') ? '_blank' : undefined}
+      target={external ? '_blank' : undefined}
       rel="noreferrer"
+      /* The row is one link around ~200 characters of card copy, so name it by
+         the project alone; the arrow glyph that marks a new tab is not read out. */
+      aria-label={external ? `${item.title} (opens in a new tab)` : item.title}
       className={className}
       onMouseEnter={onEnter}
       onFocus={onEnter}
