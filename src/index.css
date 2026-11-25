@@ -79,9 +79,13 @@
     color: var(--fg);
   }
 
-  :focus-visible {
-    outline: 1px solid var(--orange);
-    outline-offset: 4px;
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
+
+  button:active {
+    scale: 0.97;
   }
 }
 
@@ -98,10 +102,54 @@
   font-size: clamp(3.2rem, 12vw, 10.5rem);
 }
 
+/* An email address is one unbreakable token, so it sizes against the widest
+   container it can ever get (1440 minus padding) instead of the viewport.
+   Measured advance for this string is 11.05em, hence 1376 / 11.05 ~= 7.6rem. */
+.mega-email {
+  font-size: clamp(3.125rem, calc(8.9vw - 0.36rem), 7.6rem);
+  text-wrap: balance;
+}
+
 .headline {
   font-size: clamp(2rem, 5.4vw, 4.25rem);
   letter-spacing: -0.035em;
   line-height: 0.94;
+}
+
+/* One-word names like ConsistencyMaxxing cannot wrap, and the list column is
+   narrower than the viewport, so row titles size to the row itself. */
+.work-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  font-size: 1.55rem;
+}
+
+/* Below this the longest name no longer fits its column, and a flex item's
+   automatic min-width would push the whole grid past the viewport. */
+@container (max-width: 380px) {
+  .work-title {
+    font-size: 1.25rem;
+  }
+}
+
+@container (min-width: 640px) {
+  .work-title {
+    font-size: 1.9rem;
+  }
+}
+
+@container (min-width: 820px) {
+  .work-title {
+    font-size: 2.3rem;
+  }
+}
+
+@container (min-width: 880px) {
+  .work-title {
+    font-size: 2.5rem;
+  }
 }
 
 .tag {
@@ -215,5 +263,28 @@ html.lenis body {
   *::after {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
+  }
+}
+
+/* ---- devices without hover ----------------------------------------------- */
+/* The preview card only tracks a hovering pointer, so on touch each row keeps
+   its own still. Unlayered rules, so these beat the lg:hidden utilities. */
+@media (hover: none) {
+  .work-preview {
+    display: none;
+  }
+
+  .work-still {
+    display: block;
+  }
+
+  .row-glyph {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) and (hover: none) {
+  .work-list {
+    grid-column: span 12;
   }
 }

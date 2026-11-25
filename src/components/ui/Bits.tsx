@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
-import { cn } from '../../lib/cn'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -18,7 +17,12 @@ export function Reveal({
   y?: number
   as?: 'div' | 'li'
 }) {
+  const reduced = useReducedMotion()
   const Tag = as === 'li' ? motion.li : motion.div
+
+  if (reduced) {
+    return as === 'li' ? <li className={className}>{children}</li> : <div className={className}>{children}</div>
+  }
 
   return (
     <Tag
@@ -43,17 +47,3 @@ export function SectionMark({ index, label }: { index: string; label: string }) 
   )
 }
 
-/** Duotone block standing in for a project still. Swap for <img> when ready. */
-export function Plate({ duo, label, className }: { duo: [string, string]; label: string; className?: string }) {
-  return (
-    <div
-      className={cn('relative overflow-hidden bg-plate', className)}
-      role="img"
-      aria-label={label}
-      style={{ background: `linear-gradient(128deg, ${duo[0]} 4%, ${duo[1]} 96%)` }}
-    >
-      <div className="absolute inset-0 plate-sheen" />
-      <div className="absolute inset-0 opacity-40 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.16)_0_1px,transparent_1px_9px)]" />
-    </div>
-  )
-}

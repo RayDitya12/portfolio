@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { about, experience, identity } from '../data/content'
 import { Reveal, SectionMark } from './ui/Bits'
 
@@ -39,24 +40,49 @@ export function About() {
           <p className="tag mb-4 text-fg-soft">Timeline · {identity.location}</p>
           <ol>
             {experience.map((item, index) => (
-              <Reveal
-                as="li"
-                key={item.role}
-                delay={index * 0.05}
-                className="group grid grid-cols-12 items-baseline gap-x-4 border-t border-rule py-5 transition-colors duration-500 last:border-b hover:bg-bg-deep/50"
-              >
-                <span className="num col-span-12 text-[12.5px] text-fg-soft md:col-span-2">{item.period}</span>
-                <h3 className="display col-span-12 text-[19px] tracking-tight md:col-span-5">
-                  <span className="inline-block transition-transform duration-500 ease-[var(--ease-glide)] group-hover:translate-x-1.5">
-                    {item.role}
-                  </span>
-                </h3>
-                <p className="col-span-12 mt-1 text-[13.5px] text-fg-soft md:col-span-5 md:mt-0">{item.note}</p>
+              <Reveal as="li" key={item.role} delay={index * 0.05} className="border-t border-rule last:border-b">
+                <Row item={item} />
               </Reveal>
             ))}
           </ol>
         </div>
       </div>
     </section>
+  )
+}
+
+function Row({ item }: { item: (typeof experience)[number] }) {
+  const className =
+    'group grid grid-cols-12 items-baseline gap-x-4 gap-y-2 px-1 py-5 transition-colors duration-500 hover:bg-bg-deep/50'
+
+  const body = (
+    <>
+      <span className="num col-span-12 text-[12.5px] text-fg-soft md:col-span-2">{item.period}</span>
+      <h3 className="display col-span-12 flex items-center gap-3 text-[19px] tracking-tight md:col-span-5">
+        <span className="inline-block transition-transform duration-500 ease-[var(--ease-glide)] group-hover:translate-x-1.5">
+          {item.role}
+        </span>
+        {item.href && (
+          <ArrowUpRight
+            size={16}
+            className="row-glyph shrink-0 text-orange opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+          />
+        )}
+      </h3>
+      <p className="col-span-12 mt-1 text-[13.5px] text-fg-soft md:col-span-5 md:mt-0">{item.note}</p>
+    </>
+  )
+
+  if (!item.href) return <div className={className}>{body}</div>
+
+  return (
+    <a
+      href={item.href}
+      target={item.href.startsWith('http') ? '_blank' : undefined}
+      rel="noreferrer"
+      className={className}
+    >
+      {body}
+    </a>
   )
 }
