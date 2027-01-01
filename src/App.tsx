@@ -1,5 +1,5 @@
 import { MotionConfig, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Header } from './components/Header'
@@ -24,6 +24,24 @@ export default function App() {
   // The glow starts parked at 0,0, so it only enters after the first pointer move.
   const [pointerSeen, setPointerSeen] = useState(false)
   const seen = useRef(false)
+
+  // Reload restores the last position after the first layout instead of
+  // letting the browser scroll an empty document and flash the hero.
+  useLayoutEffect(() => {
+    const saved = sessionStorage.getItem('scroll-y')
+    if (saved !== null) {
+      sessionStorage.removeItem('scroll-y')
+      // The stylesheet sets scroll-behavior: smooth, which window.scrollTo
+      // obeys — a plain restore would glide from the top instead of landing.
+      window.scrollTo({ top: Number(saved), behavior: 'instant' })
+    }
+  }, [])
+
+  useEffect(() => {
+    const save = () => sessionStorage.setItem('scroll-y', String(window.scrollY))
+    window.addEventListener('pagehide', save)
+    return () => window.removeEventListener('pagehide', save)
+  }, [])
 
   useEffect(() => {
     if (reduced) return

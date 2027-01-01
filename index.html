@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,10 +16,10 @@
       property="og:description"
       content="Interfaces, games, and AI experiments by a Computer Science student at Universitas Negeri Malang."
     />
-    <meta property="og:url" content="https://playable-portfolio-x5j3bzvimqy.qoder.website/" />
+    <meta property="og:url" content="https://rayhan-aditya.web.id/" />
     <meta
       property="og:image"
-      content="https://playable-portfolio-x5j3bzvimqy.qoder.website/cover-1086.jpg"
+      content="https://rayhan-aditya.web.id/cover-1086.jpg"
     />
     <meta property="og:image:width" content="1086" />
     <meta property="og:image:height" content="1448" />
@@ -35,7 +35,20 @@
     />
     <title>Rayhan Aditya — Portfolio</title>
     <script>
-      document.documentElement.classList.toggle('dark', localStorage.getItem('theme-mode') !== 'light')
+      // The canvas colour browsers paint before CSS loads comes from these two
+      // meta tags, so the stored mode has to be mirrored here, not only on the
+      // <html> class — otherwise a light-mode reload starts from a dark flash.
+      const storedLight = localStorage.getItem('theme-mode') === 'light'
+      document.documentElement.classList.toggle('dark', !storedLight)
+      // In dev the stylesheet arrives through JS, so without this the page
+      // paints unstyled white first and a dark-mode reload flashes light→dark.
+      document.documentElement.style.background = storedLight ? '#f5f4f0' : '#09090b'
+      document
+        .querySelector('meta[name="color-scheme"]')
+        .setAttribute('content', storedLight ? 'light' : 'dark')
+      document
+        .querySelector('meta[name="theme-color"]')
+        .setAttribute('content', storedLight ? '#f5f4f0' : '#09090b')
     </script>
   </head>
   <body>

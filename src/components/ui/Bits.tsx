@@ -38,10 +38,12 @@ export function Reveal({
 }
 
 export function SectionMark({ index, label }: { index: string; label: string }) {
+  /* Built from primitives, not .tag: .tag is unlayered at 11px, so a size
+     utility on top of it would lose and the mark would stay body-sized. */
   return (
-    <div className="tag flex items-center gap-3 text-fg-soft">
+    <div className="num flex items-center gap-3 text-ui uppercase tracking-[0.16em] text-fg-soft">
       <span className="text-orange-ink">{index}</span>
-      <span className="h-px w-8 bg-rule" />
+      <span className="h-px w-10 bg-rule" />
       <span>{label}</span>
     </div>
   )

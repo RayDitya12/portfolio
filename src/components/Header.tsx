@@ -39,8 +39,7 @@ export function Header({
       <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-bg/70 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-5 md:px-8">
           <a href="#top" className="group flex items-center gap-2.5">
-            <span className="pulse-dot size-1.5 rounded-full bg-orange" />
-            <span className="font-display text-[14px] font-bold tracking-tight">{identity.name}</span>
+            <span className="font-display text-ui font-bold tracking-tight">{identity.name}</span>
           </a>
 
           <nav aria-label="Sections" className="tag ml-auto hidden items-center gap-1 md:flex">
@@ -48,7 +47,7 @@ export function Header({
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3 py-2 text-fg-soft transition-colors duration-300 hover:bg-bg-deep hover:text-fg"
+                className="rounded-lg px-3 py-2 text-fg-soft transition-colors duration-300 hover:bg-bg-deep hover:text-fg"
               >
                 {item.label}
               </a>
@@ -62,8 +61,8 @@ export function Header({
               onClick={toggle}
               aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} theme`}
               className={cn(
-                'flex items-center gap-2 rounded-full border border-rule px-2.5 py-1.5 transition-colors duration-300',
-                'hover:border-orange hover:text-orange-ink glow-line',
+                'flex items-center gap-2 rounded-lg border border-rule px-2.5 py-1.5 transition-colors duration-300',
+                'hover:border-orange hover:text-orange-ink',
               )}
             >
               {mode === 'dark' ? <Moon size={12} /> : <Sun size={12} />}
@@ -76,7 +75,7 @@ export function Header({
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="flex size-9 flex-col items-center justify-center gap-[5px] rounded-full border border-rule transition-colors duration-300 hover:border-orange md:hidden"
+              className="flex size-9 flex-col items-center justify-center gap-[5px] rounded-lg border border-rule transition-colors duration-300 hover:border-orange md:hidden"
             >
               <span
                 className={cn(

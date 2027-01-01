@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { identity, intro } from '../data/content'
 import { cn } from '../lib/cn'
+import { SectionMark } from './ui/Bits'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -22,11 +23,12 @@ export function Intro() {
     >
       <div className="tag mx-auto flex w-full max-w-[1440px] items-center gap-4 px-5 text-fg-soft md:px-8">
         <span className="flex items-center gap-2 text-fg">
-          <span className="pulse-dot size-1.5 rounded-full bg-blue" />
           {identity.status}
         </span>
         <span className="ml-auto hidden md:inline">{identity.roles[1]}</span>
-        <span className="hidden sm:inline">001 / Intro</span>
+        <div className="hidden sm:flex">
+          <SectionMark index="01" label="Intro" />
+        </div>
       </div>
 
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-end gap-x-4 gap-y-8 px-5 md:gap-x-8 md:px-8">
@@ -41,35 +43,22 @@ export function Intro() {
           className="col-span-10 col-start-3 hidden lg:col-span-4 lg:col-start-9 lg:block lg:self-center"
         >
           <div className="border border-rule bg-plate shadow-[var(--shadow)]">
-            <img
-              src={cover.src}
-              srcSet={cover.srcSet}
-              sizes={cover.sizes}
-              width={cover.width}
-              height={cover.height}
-              alt={cover.alt}
-              fetchPriority="high"
-              /* The plate is display:none below lg, and an eager image inside it
-                 still gets fetched there. The head preload carries the desktop
-                 copy, so lazy only removes the phone download. */
-              loading="lazy"
-              className="aspect-3/4 w-full object-cover"
-            />
+            <CoverPhoto />
             <div className="flex items-baseline justify-between gap-4 border-t border-rule px-4 py-3">
               <span className="tag text-orange-ink">{intro.cover.label}</span>
-              <span className="num text-[12px] text-fg-soft">{intro.cover.caption}</span>
+              <span className="num text-meta text-fg-soft">{intro.cover.caption}</span>
             </div>
           </div>
         </motion.div>
       </div>
 
       <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-5 md:grid-cols-12 md:px-8">
-        <p className="text-[15px] leading-relaxed text-fg-soft md:col-span-5">{intro.note}</p>
+        <p className="text-body leading-relaxed text-fg-soft md:col-span-5">{intro.note}</p>
 
         <ul className="grid grid-cols-2 gap-6 md:col-span-4 md:col-start-8">
           {intro.metrics.map((metric) => (
             <li key={metric.label} className="border-t border-rule pt-3">
-              <span className="num block text-[26px] leading-none font-medium tracking-tight">
+              <span className="num block text-figure leading-none font-medium tracking-tight">
                 {metric.value}
               </span>
               <span className="tag mt-2 block text-fg-soft">{metric.label}</span>
@@ -79,20 +68,66 @@ export function Intro() {
 
         <div className="tag hidden items-end gap-2 text-fg-soft md:col-span-2 md:flex md:justify-end">
           Scroll
-          {reduced ? (
-            <span className="text-orange">↓</span>
-          ) : (
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="text-orange"
-            >
-              ↓
-            </motion.span>
-          )}
+          {/* Was a 2.2s infinite y-loop: the word already says what the arrow
+              did, and nothing was ever waiting to be noticed. */}
+          <span className="text-orange">↓</span>
         </div>
       </div>
     </section>
+  )
+}
+
+function CoverPhoto() {
+  const imgRef = useRef<HTMLImageElement>(null)
+  const reduced = useReducedMotion() ?? false
+  const [developed, setDeveloped] = useState(false)
+
+  useEffect(() => {
+    if (reduced) return
+    const img = imgRef.current
+    if (!img) return
+    let timer = 0
+    const finish = () => {
+      timer = window.setTimeout(() => setDeveloped(true), 250)
+    }
+    if (img.complete) finish()
+    else {
+      img.addEventListener('load', finish, { once: true })
+      img.addEventListener('error', finish, { once: true })
+    }
+    return () => window.clearTimeout(timer)
+  }, [reduced])
+
+  return (
+    <div className="relative">
+      <img
+        ref={imgRef}
+        src={cover.src}
+        srcSet={cover.srcSet}
+        sizes={cover.sizes}
+        width={cover.width}
+        height={cover.height}
+        alt={cover.alt}
+        fetchPriority="high"
+        /* The plate is display:none below lg, and an eager image inside it
+           still gets fetched there. The head preload carries the desktop
+           copy, so lazy only removes the phone download. */
+        loading="lazy"
+        className="aspect-3/4 w-full object-cover"
+      />
+      {/* The developing veil is deliberately fixed to the paper tone, not a
+          theme token: a reload reads the same in either theme. The duration
+          lives on both states — if it only rides the visible one, flipping
+          developed drops it in the same style change and the fade runs in
+          150ms instead of the long developing print. */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute inset-0 bg-[#e9e7e0] transition-opacity duration-[1500ms] ease-out',
+          reduced || developed ? 'opacity-0' : 'opacity-100',
+        )}
+      />
+    </div>
   )
 }
 

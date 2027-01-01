@@ -18,8 +18,8 @@ export function Skills() {
           {skills.map((group, groupIndex) => (
             <Reveal key={group.group} delay={groupIndex * 0.08} className="md:px-4 md:first:pl-0 md:last:pr-0">
               <div className="flex items-baseline justify-between border-b border-rule pb-3">
-                <h3 className="display text-[17px] tracking-tight">{group.group}</h3>
-                <span className="num text-[12px] text-fg-soft">{String(group.items.length).padStart(2, '0')}</span>
+                <h3 className="display text-title tracking-tight">{group.group}</h3>
+                <span className="num text-meta text-fg-soft">{String(group.items.length).padStart(2, '0')}</span>
               </div>
               <ul className="mt-2">
                 {group.items.map((item, index) => (
@@ -27,8 +27,8 @@ export function Skills() {
                     key={item}
                     className="group flex items-baseline gap-3 border-b border-rule py-2.5 transition-colors duration-300 hover:text-orange-ink"
                   >
-                    <span className="num text-[11px] text-fg-soft">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="text-[14.5px] transition-transform duration-500 ease-[var(--ease-glide)] group-hover:translate-x-1.5">
+                    <span className="num text-micro text-fg-soft">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="text-ui transition-transform duration-500 ease-[var(--ease-glide)] group-hover:translate-x-1.5">
                       {item}
                     </span>
                   </li>

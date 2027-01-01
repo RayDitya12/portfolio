@@ -32,12 +32,19 @@ export function Work() {
             ))}
           </ul>
 
-          {/* A sticky card taller than half the viewport cannot survive the end
-              of the list: it releases ~its own height before the grid does and
-              scrolls its image above the fold while the last rows are hovered.
-              32.5rem keeps it whole from the first row to the last. */}
-          <div className="work-preview col-span-4 col-start-9 hidden self-start lg:sticky lg:top-24 lg:block lg:h-[min(32.5rem,calc(50dvh+4.5rem))]">
+          {/* The card fills its column down to the viewport bottom. The old
+              32.5rem cap existed because rows carried their own blurb and the
+              list was tall enough to out-scroll a big sticky card; with the
+              blurb moved inside, the list is compact and near its last rows
+              the card simply releases a touch early — the copy at its base
+              keeps it readable while that happens. */}
+          <div className="work-preview col-span-4 col-start-9 hidden self-start lg:sticky lg:top-24 lg:block lg:h-[min(44rem,calc(100dvh-7rem))]">
             <div className="flex h-full flex-col border border-rule bg-plate">
+              {/* One hairline marks which row the card is showing. The card used
+                  to tint itself with a radial wash in the project's own hue, so
+                  hovering ResumeLens put violet on the page and Pelacak Bocor put
+                  magenta: six accents doing the work of one. */}
+              <span className="h-px shrink-0 bg-orange" aria-hidden="true" />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={project.title}
@@ -47,30 +54,25 @@ export function Work() {
                   transition={{ duration: 0.3, ease: EASE }}
                   className="flex min-h-0 flex-1 flex-col"
                 >
-                  <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background: `radial-gradient(125% 85% at 50% 42%, ${project.accent}30, transparent 68%)`,
-                      }}
-                    />
+                  <div className="flex h-1/2 shrink-0 items-center justify-center overflow-hidden">
                     <Still
                       item={project}
                       alt={project.still.alt}
                       sizes="(min-width: 1440px) 437px, calc((100vw - 416px) / 3 + 96px)"
-                      className="relative h-full w-full object-contain"
+                      className="h-full w-full object-contain"
                     />
                   </div>
 
                   <div className="flex items-baseline justify-between gap-4 border-t border-rule px-4 py-3">
                     <span className="tag text-orange-ink">{project.index}</span>
-                    <span className="num text-[12px] text-fg-soft">{project.year}</span>
+                    <span className="num text-meta text-fg-soft">{project.year}</span>
                   </div>
 
-                  <div className="px-4 pb-5">
-                    <h3 className="display text-[20px] tracking-tight">{project.title}</h3>
+                  <div className="flex flex-1 flex-col justify-center gap-0 px-4 pb-5">
+                    <h3 className="display text-figure tracking-tight">{project.title}</h3>
                     <p className="tag mt-2 text-fg-soft">{project.kind}</p>
-                    <p className="num mt-3 text-[12px] text-fg-soft">{project.stack.join(' · ')}</p>
+                    <p className="num text-small mt-3 text-fg-soft">{project.stack.join(' · ')}</p>
+                    <p className="text-ui mt-3 leading-relaxed text-fg-soft">{project.blurb}</p>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -133,7 +135,9 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
             <span className="tag shrink-0 text-fg-soft">private</span>
           )}
         </h3>
-        <p className="mt-2 max-w-[46ch] text-[13.5px] leading-relaxed text-fg-soft">{item.blurb}</p>
+        <p className="text-small mt-2 max-w-[46ch] leading-relaxed text-fg-soft lg:hidden">
+          {item.blurb}
+        </p>
       </div>
 
       <span className="tag col-span-6 text-fg-soft @[512px]:col-span-2">{item.kind}</span>
@@ -142,7 +146,7 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
           <span key={tech}>{tech}</span>
         ))}
       </span>
-      <span className="num col-span-6 text-right text-[13px] @[512px]:col-span-1">{item.year}</span>
+      <span className="num text-small col-span-6 text-right @[512px]:col-span-1">{item.year}</span>
 
       <Still
         item={item}
