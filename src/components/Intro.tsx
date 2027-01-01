@@ -40,7 +40,7 @@ export function Intro() {
 
         <motion.div
           style={reduced ? undefined : { y: plateY, rotate: plateRotate }}
-          className="col-span-10 col-start-3 hidden lg:col-span-4 lg:col-start-9 lg:block lg:self-center"
+          className="col-span-10 col-start-3 lg:col-span-4 lg:col-start-9 lg:self-center"
         >
           <div className="border border-rule bg-plate shadow-[var(--shadow)]">
             <CoverPhoto />
@@ -109,9 +109,8 @@ function CoverPhoto() {
         height={cover.height}
         alt={cover.alt}
         fetchPriority="high"
-        /* The plate is display:none below lg, and an eager image inside it
-           still gets fetched there. The head preload carries the desktop
-           copy, so lazy only removes the phone download. */
+        /* Below lg the plate sits under the heading instead of beside it,
+           so lazy keeps the first paint focused on the display type. */
         loading="lazy"
         className="aspect-3/4 w-full object-cover"
       />
