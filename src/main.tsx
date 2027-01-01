@@ -12,6 +12,11 @@ import '@fontsource/space-grotesk/700.css'
 import './index.css'
 import App from './App'
 
+// The browser restores scroll before React has rendered anything, which is how
+// a reload at the page bottom flashes the hero first. App restores it itself
+// after the first layout, below.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
