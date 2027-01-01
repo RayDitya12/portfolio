@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { projects, type Project } from '../data/content'
+import { asset } from '../lib/asset'
 import { Reveal, SectionMark } from './ui/Bits'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -95,7 +96,7 @@ function Still({
   sizes: string
   className: string
 }) {
-  const base = `/work/${item.still.slug}`
+  const base = asset(`/work/${item.still.slug}`)
   return (
     <img
       src={`${base}-640.jpg`}

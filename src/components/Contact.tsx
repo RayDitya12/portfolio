@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText } from 'lucide-react'
 import { contact, identity } from '../data/content'
+import { asset } from '../lib/asset'
 import { useClock } from '../hooks/useClock'
 import { Reveal, SectionMark } from './ui/Bits'
 
@@ -69,7 +70,7 @@ function CvRow() {
       </div>
       <div className="cv-menu invisible absolute right-0 top-full z-20 -mt-px flex min-w-full translate-y-1.5 flex-col border-y border-rule bg-bg opacity-0 transition-[opacity,visibility,transform] duration-300 ease-[var(--ease-glide)] group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
         <a
-          href="/cv/rayhan-aditya-cv-id.pdf"
+          href={asset('/cv/rayhan-aditya-cv-id.pdf')}
           target="_blank"
           rel="noreferrer"
           className="text-small flex items-baseline justify-between gap-8 border-b border-rule px-3 py-2.5 text-fg-soft transition-colors duration-300 hover:bg-bg-deep hover:text-orange-ink"
@@ -78,7 +79,7 @@ function CvRow() {
           <span className="num text-meta">PDF</span>
         </a>
         <a
-          href="/cv/rayhan-aditya-cv-en.pdf"
+          href={asset('/cv/rayhan-aditya-cv-en.pdf')}
           target="_blank"
           rel="noreferrer"
           className="text-small flex items-baseline justify-between gap-8 px-3 py-2.5 text-fg-soft transition-colors duration-300 hover:bg-bg-deep hover:text-orange-ink"

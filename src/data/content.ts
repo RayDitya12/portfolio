@@ -3,6 +3,8 @@
  * placeholder text with real content is a single-file job.
  */
 
+import { asset } from '../lib/asset'
+
 export const identity = {
   name: 'Rayhan Aditya',
   roles: ['CS student', 'Game + AI tinkerer', 'Interface craft'],
@@ -43,8 +45,8 @@ export const intro: {
     label: 'Cover',
     caption: 'Rayhan Aditya',
     alt: 'Rayhan Aditya in an open white shirt, turned away from the camera',
-    src: '/cover-437.jpg',
-    srcSet: '/cover-437.jpg 437w, /cover-874.jpg 874w',
+    src: asset('/cover-437.jpg'),
+    srcSet: `${asset('/cover-437.jpg')} 437w, ${asset('/cover-874.jpg')} 874w`,
     sizes: '(min-width: 1440px) 437px, calc((100vw - 64px) / 3)',
     width: 437,
     height: 583,
@@ -225,7 +227,7 @@ export const experience = [
     period: 'Nov 2026',
     role: '3rd Winner — CAPSTONE 2026',
     note: 'Pelacak Bocor placed third in the cryptography & data security track of the department’s student project competition.',
-    href: '/certificates/capstone-2026-3rd-winner.pdf',
+    href: asset('/certificates/capstone-2026-3rd-winner.pdf'),
   },
   {
     period: 'Jun–Aug 2026',
@@ -243,7 +245,7 @@ export const experience = [
     period: 'Jul 2025',
     role: 'Certified Data Analyst — IBLU Academy',
     note: 'Microsoft Excel competency assessment, scored 877 against a 700 pass mark; four of six competencies at 100%.',
-    href: '/certificates/iblu-certified-data-analyst.pdf',
+    href: asset('/certificates/iblu-certified-data-analyst.pdf'),
   },
   {
     period: '2025–2026',
