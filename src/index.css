@@ -14,7 +14,9 @@
   /* Dark enough to clear AA at 10.5px against --plate; #c23a08 measured 4.43:1. */
   --orange-ink: #b83607;
   --blue: #2450e6;
-  --glow: rgba(36, 80, 230, 0.16);
+  /* The pointer light is paper being lit, not a coloured wash, so it carries no
+     hue. Blue stays a signal colour with a job, not a gradient. */
+  --glow: rgba(255, 255, 255, 0.58);
   --grain-alpha: 0.12;
   --shadow: 0 30px 80px -50px rgba(12, 12, 14, 0.55);
 
@@ -31,7 +33,7 @@
   --orange: #ff6a2b;
   --orange-ink: #ff6a2b;
   --blue: #5c8dff;
-  --glow: rgba(92, 141, 255, 0.22);
+  --glow: rgba(243, 243, 245, 0.11);
   --grain-alpha: 0.16;
   --shadow: 0 40px 90px -55px rgba(0, 0, 0, 0.9);
 
@@ -52,6 +54,17 @@
   --color-orange: var(--orange);
   --color-orange-ink: var(--orange-ink);
   --color-blue: var(--blue);
+
+  /* Nine steps, measured off what the page actually rendered. The audit found
+     eighteen sizes, five of them half pixels apart from a neighbour, which is
+     not a hierarchy anyone can read — only a record of what was typed. */
+  --text-micro: 11px;
+  --text-meta: 12px;
+  --text-small: 13px;
+  --text-ui: 14px;
+  --text-body: 15px;
+  --text-title: 20px;
+  --text-figure: 26px;
 
   --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -118,6 +131,14 @@
   line-height: 0.94;
 }
 
+/* The one step below .headline, for section statements set in a narrow column.
+   Named here so no component carries its own clamp. */
+.subhead {
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
 /* One-word names like ConsistencyMaxxing cannot wrap, and the list column is
    narrower than the viewport, so row titles size to the row itself. */
 .work-title {
@@ -125,14 +146,14 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.94;
-  font-size: 1.55rem;
+  font-size: var(--text-figure);
 }
 
 /* Below this the longest name no longer fits its column, and a flex item's
    automatic min-width would push the whole grid past the viewport. */
 @container (max-width: 380px) {
   .work-title {
-    font-size: 1.25rem;
+    font-size: var(--text-title);
   }
 }
 
@@ -140,13 +161,7 @@
    a 640 step would render those titles smaller than a 768px tablet's. */
 @container (min-width: 620px) {
   .work-title {
-    font-size: 1.9rem;
-  }
-}
-
-@container (min-width: 820px) {
-  .work-title {
-    font-size: 2.3rem;
+    font-size: 2rem;
   }
 }
 
@@ -158,7 +173,7 @@
 
 .tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--text-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -194,6 +209,15 @@
   will-change: transform;
 }
 
+/* On dark, the light has to land on the surfaces: main sits at z-10, so a
+   z-0 glow vanishes behind every opaque section — the ticker read as being
+   in front of the lamp instead of under it. Screen-blended above the page,
+   it only ever brightens. */
+.dark .spotlight {
+  z-index: 40;
+  mix-blend-mode: screen;
+}
+
 .rule-grid {
   background-image: linear-gradient(to right, color-mix(in oklab, var(--rule) 55%, transparent) 1px, transparent 1px);
   background-size: calc(100% / 12) 100%;
@@ -203,10 +227,6 @@
   background-image: linear-gradient(140deg, color-mix(in oklab, var(--fg) 8%, transparent), transparent 45%);
 }
 
-.glow-line {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--blue) 35%, transparent), 0 0 28px -6px var(--glow);
-}
-
 .kenburns {
   transition: transform 900ms var(--ease-glide);
 }
@@ -214,28 +234,12 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 34s linear infinite;
+  animation: marquee 68s linear infinite;
 }
 
 @keyframes marquee {
   to {
     transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.pulse-dot {
-  animation: pulse-dot 2.4s var(--ease-glide) infinite;
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.35;
-    transform: scale(0.7);
   }
 }
 
@@ -253,8 +257,7 @@ html.lenis body {
     scroll-behavior: auto;
   }
 
-  .marquee-track,
-  .pulse-dot {
+  .marquee-track {
     animation: none !important;
   }
 
@@ -268,6 +271,13 @@ html.lenis body {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
   }
+}
+
+/* The tint box keeps the container's line — the same edge the preview card
+   ends at — but the copy gets a breath so 01 and the year never touch the
+   hairline. */
+.work-row {
+  padding-inline: 1rem;
 }
 
 /* ---- devices without hover ----------------------------------------------- */
@@ -284,6 +294,15 @@ html.lenis body {
 
   .row-glyph {
     opacity: 1;
+  }
+
+  /* No pointer to hover, so the CV language menu opens permanently. */
+  .cv-menu {
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    margin-top: 0.75rem;
+    box-shadow: none;
   }
 }
 

@@ -1,7 +1,10 @@
 import { ticker } from '../data/content'
 
 export function Ticker() {
-  const loop = [...ticker, ...ticker]
+  // Four copies, not two: the loop only reads seamless while the second half
+  // of the track is wider than the viewport, and one copy is narrower than the
+  // widest container the page allows.
+  const loop = [...ticker, ...ticker, ...ticker, ...ticker]
 
   return (
     <div className="overflow-hidden border-y border-rule bg-bg-deep/70 py-3.5" aria-hidden="true">
