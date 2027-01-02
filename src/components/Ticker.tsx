@@ -1,6 +1,8 @@
-import { ticker } from '../data/content'
+import { useLang } from '../hooks/useLang'
 
 export function Ticker() {
+  const { copy } = useLang()
+  const ticker = copy.ticker
   // Four copies, not two: the loop only reads seamless while the second half
   // of the track is wider than the viewport, and one copy is narrower than the
   // widest container the page allows.

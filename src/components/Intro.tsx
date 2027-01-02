@@ -1,14 +1,15 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { identity, intro } from '../data/content'
+import { type SiteCopy } from '../data/content'
+import { useLang } from '../hooks/useLang'
 import { cn } from '../lib/cn'
 import { SectionMark } from './ui/Bits'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-const cover = intro.cover
-
 export function Intro() {
+  const { copy } = useLang()
+  const { intro, identity } = copy
   const ref = useRef<HTMLElement>(null)
   const reduced = useReducedMotion() ?? false
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -27,7 +28,7 @@ export function Intro() {
         </span>
         <span className="ml-auto hidden md:inline">{identity.roles[1]}</span>
         <div className="hidden sm:flex">
-          <SectionMark index="01" label="Intro" />
+          <SectionMark index="01" label={intro.section} />
         </div>
       </div>
 
@@ -43,7 +44,7 @@ export function Intro() {
           className="col-span-10 col-start-3 lg:col-span-4 lg:col-start-9 lg:self-center"
         >
           <div className="border border-rule bg-plate shadow-[var(--shadow)]">
-            <CoverPhoto />
+            <CoverPhoto photo={intro.cover} />
             <div className="flex items-baseline justify-between gap-4 border-t border-rule px-4 py-3">
               <span className="tag text-orange-ink">{intro.cover.label}</span>
               <span className="num text-meta text-fg-soft">{intro.cover.caption}</span>
@@ -67,7 +68,7 @@ export function Intro() {
         </ul>
 
         <div className="tag hidden items-end gap-2 text-fg-soft md:col-span-2 md:flex md:justify-end">
-          Scroll
+          {intro.scroll}
           {/* Was a 2.2s infinite y-loop: the word already says what the arrow
               did, and nothing was ever waiting to be noticed. */}
           <span className="text-orange">↓</span>
@@ -77,7 +78,7 @@ export function Intro() {
   )
 }
 
-function CoverPhoto() {
+function CoverPhoto({ photo }: { photo: SiteCopy['intro']['cover'] }) {
   const imgRef = useRef<HTMLImageElement>(null)
   const reduced = useReducedMotion() ?? false
   const [developed, setDeveloped] = useState(false)
@@ -102,12 +103,12 @@ function CoverPhoto() {
     <div className="relative">
       <img
         ref={imgRef}
-        src={cover.src}
-        srcSet={cover.srcSet}
-        sizes={cover.sizes}
-        width={cover.width}
-        height={cover.height}
-        alt={cover.alt}
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={photo.sizes}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
         fetchPriority="high"
         /* Below lg the plate sits under the heading instead of beside it,
            so lazy keeps the first paint focused on the display type. */

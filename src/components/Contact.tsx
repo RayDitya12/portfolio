@@ -1,10 +1,12 @@
 import { ArrowUpRight, FileText } from 'lucide-react'
-import { contact, identity } from '../data/content'
+import { useLang } from '../hooks/useLang'
 import { asset } from '../lib/asset'
 import { useClock } from '../hooks/useClock'
 import { Reveal, SectionMark } from './ui/Bits'
 
 export function Contact() {
+  const { copy } = useLang()
+  const { contact, identity } = copy
   const time = useClock(identity.timezone)
   const [local, domain] = identity.email.split('@')
 
@@ -12,7 +14,7 @@ export function Contact() {
     <footer id="contact" className="relative overflow-hidden border-t border-rule pt-24 pb-8 md:pt-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
         <Reveal>
-          <SectionMark index="05" label="Contact" />
+          <SectionMark index="05" label={contact.section} />
           <p className="tag mt-6 text-fg-soft">{contact.headline}</p>
 
           <a
