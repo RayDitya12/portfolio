@@ -1,21 +1,24 @@
-import { skills } from '../data/content'
+import { useLang } from '../hooks/useLang'
 import { Reveal, SectionMark } from './ui/Bits'
 
 export function Skills() {
+  const { copy } = useLang()
+  const skills = copy.skills
   return (
     <section id="skills" className="relative border-t border-rule py-24 md:py-32">
       <div className="rule-grid pointer-events-none absolute inset-0 hidden opacity-45 md:block" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-8">
         <Reveal>
-          <SectionMark index="04" label="Skills" />
+          <SectionMark index="04" label={skills.section} />
           <h2 className="display headline mt-6 max-w-[18ch]">
-            A toolkit, <span className="font-medium text-fg-soft">sorted by what it is for</span>
+            {skills.headingPre}
+            <span className="font-medium text-fg-soft">{skills.headingSoft}</span>
           </h2>
         </Reveal>
 
         <div className="mt-12 grid gap-y-12 md:grid-cols-3 md:gap-x-8">
-          {skills.map((group, groupIndex) => (
+          {skills.groups.map((group, groupIndex) => (
             <Reveal key={group.group} delay={groupIndex * 0.08} className="md:px-4 md:first:pl-0 md:last:pr-0">
               <div className="flex items-baseline justify-between border-b border-rule pb-3">
                 <h3 className="display text-title tracking-tight">{group.group}</h3>

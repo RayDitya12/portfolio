@@ -7,12 +7,14 @@ import { Intro } from './components/Intro'
 import { Skills } from './components/Skills'
 import { Ticker } from './components/Ticker'
 import { Work } from './components/Work'
+import { LangContext, useLangState } from './hooks/useLang'
 import { useLenis } from './hooks/useLenis'
 import { useTheme } from './hooks/useTheme'
 
 export default function App() {
   useLenis()
   const theme = useTheme()
+  const lang = useLangState()
   const reduced = useReducedMotion() ?? false
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -59,6 +61,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LangContext.Provider value={lang}>
       <div className="relative">
         <div className="grain" aria-hidden="true" />
 
@@ -89,6 +92,7 @@ export default function App() {
           <Contact />
         </div>
       </div>
+      </LangContext.Provider>
     </MotionConfig>
   )
 }

@@ -1,18 +1,22 @@
 import { ArrowUpRight } from 'lucide-react'
-import { about, experience, identity } from '../data/content'
+import { type SiteCopy } from '../data/content'
+import { useLang } from '../hooks/useLang'
 import { Reveal, SectionMark } from './ui/Bits'
 
 export function About() {
+  const { copy } = useLang()
+  const { about, experience } = copy
   return (
     <section id="about" className="relative border-t border-rule py-24 md:py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-        <SectionMark index="03" label="About" />
+        <SectionMark index="03" label={about.section} />
 
         <div className="mt-10 grid gap-10 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-5">
             <h2 className="display subhead">
-              I make software that <span className="text-orange">feels</span> like something,{' '}
-              <span className="font-medium text-fg-soft">not just does something.</span>
+              {about.headingPre}
+              <span className="text-orange">{about.headingAccent}</span>
+              <span className="font-medium text-fg-soft">{about.headingRest}</span>
             </h2>
           </Reveal>
 
@@ -37,7 +41,7 @@ export function About() {
         </div>
 
         <div className="mt-16">
-          <p className="tag mb-4 text-fg-soft">Timeline · {identity.location}</p>
+          <p className="tag mb-4 text-fg-soft">{about.timeline} · {copy.identity.location}</p>
           <ol>
             {experience.map((item, index) => (
               <Reveal as="li" key={item.role} delay={index * 0.05} className="border-t border-rule last:border-b">
@@ -51,7 +55,7 @@ export function About() {
   )
 }
 
-function Row({ item }: { item: (typeof experience)[number] }) {
+function Row({ item }: { item: SiteCopy['experience'][number] }) {
   const className =
     'group grid grid-cols-12 items-baseline gap-x-4 gap-y-2 px-1 py-5 transition-colors duration-500 hover:bg-bg-deep/50'
 

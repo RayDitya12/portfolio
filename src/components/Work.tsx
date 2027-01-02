@@ -1,32 +1,35 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
-import { projects, type Project } from '../data/content'
+import { type Project } from '../data/content'
+import { useLang } from '../hooks/useLang'
 import { asset } from '../lib/asset'
 import { Reveal, SectionMark } from './ui/Bits'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
 export function Work() {
+  const { copy } = useLang()
   const [active, setActive] = useState(0)
-  const project = projects[active]
+  const project = copy.projects[active]
 
   return (
     <section id="work" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionMark index="02" label="Selected work" />
+            <SectionMark index="02" label={copy.work.section} />
             <h2 className="display headline mt-6">
-              Things I built, <span className="font-medium text-fg-soft">mostly at night</span>
+              {copy.work.headingPre}
+              <span className="font-medium text-fg-soft">{copy.work.headingSoft}</span>
             </h2>
           </div>
-          <p className="tag text-fg-soft">Some of my works</p>
+          <p className="tag text-fg-soft">{copy.work.some}</p>
         </Reveal>
 
         <div className="mt-12 grid grid-cols-12 gap-x-4 lg:gap-x-8 md:mt-16">
           <ul className="work-list col-span-12 lg:col-span-8">
-            {projects.map((item, index) => (
+            {copy.projects.map((item, index) => (
               <li key={item.title}>
                 <Row item={item} onEnter={() => setActive(index)} />
               </li>
@@ -113,6 +116,7 @@ function Still({
 }
 
 function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
+  const { copy } = useLang()
   const className =
     'work-row group @container grid grid-cols-12 items-baseline gap-x-4 gap-y-3 border-t border-rule py-5 transition-colors duration-500 last:border-b hover:bg-bg-deep/60 md:py-7'
 
@@ -133,7 +137,7 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
               className="row-glyph shrink-0 text-orange opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
             />
           ) : (
-            <span className="tag shrink-0 text-fg-soft">private</span>
+            <span className="tag shrink-0 text-fg-soft">{copy.work.privateBadge}</span>
           )}
         </h3>
         <p className="text-small mt-2 max-w-[46ch] leading-relaxed text-fg-soft lg:hidden">
@@ -175,7 +179,7 @@ function Row({ item, onEnter }: { item: Project; onEnter: () => void }) {
       rel="noreferrer"
       /* The row is one link around ~200 characters of card copy, so name it by
          the project alone; the arrow glyph that marks a new tab is not read out. */
-      aria-label={external ? `${item.title} (opens in a new tab)` : item.title}
+      aria-label={external ? `${item.title} (${copy.work.openNewTab})` : item.title}
       className={className}
       onMouseEnter={onEnter}
       onFocus={onEnter}

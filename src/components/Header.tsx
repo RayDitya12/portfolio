@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Moon, Sun } from 'lucide-react'
+import { Globe, Moon, Sun } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { identity, nav } from '../data/content'
 import { useClock } from '../hooks/useClock'
+import { useLang } from '../hooks/useLang'
 import { type Theme } from '../hooks/useTheme'
 import { cn } from '../lib/cn'
 
@@ -17,8 +17,9 @@ export function Header({
   menuOpen: boolean
   onMenuOpenChange: (next: boolean) => void
 }) {
-  const { mode, toggle } = theme
-  const time = useClock(identity.timezone)
+  const { mode, toggle: toggleMode } = theme
+  const { copy, lang, toggle: toggleLang } = useLang()
+  const time = useClock(copy.identity.timezone)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -39,11 +40,11 @@ export function Header({
       <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-bg/70 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-5 md:px-8">
           <a href="#top" className="group flex items-center gap-2.5">
-            <span className="font-display text-ui font-bold tracking-tight">{identity.name}</span>
+            <span className="font-display text-ui font-bold tracking-tight">{copy.identity.name}</span>
           </a>
 
-          <nav aria-label="Sections" className="tag ml-auto hidden items-center gap-1 md:flex">
-            {nav.map((item) => (
+          <nav aria-label={copy.header.sections} className="tag ml-auto hidden items-center gap-1 md:flex">
+            {copy.nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -55,11 +56,11 @@ export function Header({
           </nav>
 
           <div className="tag ml-auto flex items-center gap-4 md:ml-0">
-            <span className="hidden num text-fg-soft lg:inline">{time} {identity.location.split(',')[0]}</span>
+            <span className="hidden num text-fg-soft lg:inline">{time} {copy.identity.location.split(',')[0]}</span>
             <button
               type="button"
-              onClick={toggle}
-              aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} theme`}
+              onClick={toggleMode}
+              aria-label={mode === 'dark' ? copy.header.themeLight : copy.header.themeDark}
               className={cn(
                 'flex items-center gap-2 rounded-lg border border-rule px-2.5 py-1.5 transition-colors duration-300',
                 'hover:border-orange hover:text-orange-ink',
@@ -69,12 +70,24 @@ export function Header({
               <span className="uppercase">{mode}</span>
             </button>
             <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={copy.header.switchLang}
+              className={cn(
+                'flex items-center gap-2 rounded-lg border border-rule px-2.5 py-1.5 transition-colors duration-300',
+                'hover:border-orange hover:text-orange-ink',
+              )}
+            >
+              <Globe size={12} />
+              <span className="uppercase">{lang}</span>
+            </button>
+            <button
               ref={toggleRef}
               type="button"
               onClick={() => onMenuOpenChange(!menuOpen)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={menuOpen ? copy.header.closeMenu : copy.header.openMenu}
               className="flex size-9 flex-col items-center justify-center gap-[5px] rounded-lg border border-rule transition-colors duration-300 hover:border-orange md:hidden"
             >
               <span
@@ -101,7 +114,7 @@ export function Header({
         {menuOpen && (
           <motion.nav
             id="mobile-nav"
-            aria-label="Sections"
+            aria-label={copy.header.sections}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -110,7 +123,7 @@ export function Header({
             className="fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto bg-bg md:hidden"
           >
             <div className="flex flex-col px-5 pt-10 pb-16">
-              {nav.map((item, index) => (
+              {copy.nav.map((item, index) => (
                 <motion.a
                   key={item.href}
                   href={item.href}
@@ -130,7 +143,7 @@ export function Header({
                 transition={{ duration: 0.5, delay: 0.34 }}
                 className="tag mt-8 text-fg-soft"
               >
-                <span className="num">{time}</span> · {identity.location}
+                <span className="num">{time}</span> · {copy.identity.location}
               </motion.p>
             </div>
           </motion.nav>
