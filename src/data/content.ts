@@ -25,7 +25,7 @@ const shared = {
 interface Texts {
   roles: [string, string, string]
   status: string
-  header: { sections: string; openMenu: string; closeMenu: string; switchLang: string }
+  header: { sections: string; openMenu: string; closeMenu: string; switchLang: string; themeLight: string; themeDark: string }
   nav: { label: string; href: string }[]
   intro: {
     section: string
@@ -84,6 +84,8 @@ const en: Texts = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     switchLang: 'Switch to Bahasa Indonesia',
+    themeLight: 'Switch to light theme',
+    themeDark: 'Switch to dark theme',
   },
   nav: [
     { label: 'Work', href: '#work' },
@@ -242,6 +244,8 @@ const id: Texts = {
     openMenu: 'Buka menu',
     closeMenu: 'Tutup menu',
     switchLang: 'Ganti ke bahasa Inggris',
+    themeLight: 'Ganti ke tema terang',
+    themeDark: 'Ganti ke tema gelap',
   },
   nav: [
     { label: 'Karya', href: '#work' },

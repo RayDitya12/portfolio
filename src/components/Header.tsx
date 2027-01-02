@@ -60,7 +60,7 @@ export function Header({
             <button
               type="button"
               onClick={toggleMode}
-              aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} theme`}
+              aria-label={mode === 'dark' ? copy.header.themeLight : copy.header.themeDark}
               className={cn(
                 'flex items-center gap-2 rounded-lg border border-rule px-2.5 py-1.5 transition-colors duration-300',
                 'hover:border-orange hover:text-orange-ink',
