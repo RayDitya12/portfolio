@@ -29,6 +29,7 @@ interface Texts {
   nav: { label: string; href: string }[]
   intro: {
     section: string
+    accent: 'line2' | 'line3'
     line1: string
     line2: string
     line3: string
@@ -82,7 +83,7 @@ const en: Texts = {
     sections: 'Sections',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    switchLang: 'Ganti ke bahasa Indonesia',
+    switchLang: 'Switch to Bahasa Indonesia',
   },
   nav: [
     { label: 'Work', href: '#work' },
@@ -95,17 +96,18 @@ const en: Texts = {
     line1: 'Designing',
     line2: 'playable',
     line3: 'things',
+    accent: 'line2',
     coverLabel: 'Cover',
     coverAlt: 'Rayhan Aditya in an open white shirt, turned away from the camera',
     note: 'Computer Science student at Universitas Negeri Malang, sixth semester. I build interfaces and small games, and I like the parts where the two meet.',
     metrics: [
       { value: '06', label: 'Semester · S1 TI' },
       { value: '02', label: 'Certificates · Cisco + IBLU' },
-      { value: '04', label: 'HKI · Kemenkumham RI' },
+      { value: '04', label: 'Copyrights · Kemenkumham RI' },
     ],
     scroll: 'Scroll',
   },
-  ticker: ['Web apps', 'Games', 'Animated explainers', 'AI tools', 'Realtime systems', 'Study tools'],
+  ticker: ['Web apps', 'Games', 'Mobile apps', 'AI tools', 'Realtime systems', 'Study tools'],
   work: {
     section: 'Selected work',
     headingPre: 'Things I built, ',
@@ -170,7 +172,7 @@ const en: Texts = {
     headingAccent: 'feels',
     headingRest: ' like something, not just does something.',
     paragraphs: [
-      'I study Computer Science at Universitas Negeri Malang and I am in my sixth semester. Most of what I know I built on top of the coursework: interfaces that react to you, small games, and experiments with AI. One of those experiments — an invisible watermark that traces a leaked document back to one receiver — placed third in the cryptography track of CAPSTONE 2026, a student project competition at my department, and four of my works are registered copyrights.',
+      'I study Computer Science at Universitas Negeri Malang and I am in my sixth semester. Most of what I know I built on top of the coursework: interfaces that react to you, small games, and experiments with AI. One of those experiments — an invisible watermark that traces a leaked document back to one receiver — placed third in the cryptography and data security track of CAPSTONE 2026, a student project competition at my department, and four of my works are registered copyrights.',
       'I have not done an internship yet, so I am looking for one — a team where I can ship real things and be told my work is not good enough. In the meantime I keep the reps in: prototypes first, then polish. The closest I have come: a semester as QA and code contributor on a live math-learning platform, where I filed eleven bug reports and then shipped fixes for most of them.',
     ],
     facts: [
@@ -191,8 +193,8 @@ const en: Texts = {
   experience: [
     {
       period: 'Semester 06',
-      role: 'S1 Teknik Informatika, Universitas Negeri Malang',
-      note: 'Bachelor of Computer Science, 117 SKS done, IPK 3.80.',
+      role: 'B.Sc. Computer Science, Universitas Negeri Malang',
+      note: '117 SKS completed, GPA 3.80.',
     },
     {
       period: 'Oct–Nov 2026',
@@ -221,7 +223,7 @@ const en: Texts = {
     },
     {
       period: '2025–2026',
-      role: 'Four HKI certificates — DGIP Kemenkumham RI',
+      role: 'Four copyright registrations — DGIP Kemenkumham RI',
       note: 'An ordering system, a poster, and video works registered as copyrights — registration numbers 000892602, 001403519, 001405459, 001405523.',
     },
   ],
@@ -233,13 +235,13 @@ const en: Texts = {
 }
 
 const id: Texts = {
-  roles: ['Mahasiswa Informatika', 'Peracik Game + AI', 'Pengembang Antarmuka'],
+  roles: ['Mahasiswa Informatika', 'Pengembang Game & AI', 'Pengembang Antarmuka'],
   status: 'Terbuka untuk magang — 2027',
   header: {
     sections: 'Bagian',
     openMenu: 'Buka menu',
     closeMenu: 'Tutup menu',
-    switchLang: 'Switch to English',
+    switchLang: 'Ganti ke bahasa Inggris',
   },
   nav: [
     { label: 'Karya', href: '#work' },
@@ -249,20 +251,21 @@ const id: Texts = {
   ],
   intro: {
     section: 'Intro',
-    line1: 'Merancang',
-    line2: 'sesuatu yang',
-    line3: 'bisa dimainkan',
+    line1: 'Merancang sesuatu',
+    line2: 'yang bisa',
+    line3: 'dimainkan',
+    accent: 'line3',
     coverLabel: 'Sampul',
     coverAlt: 'Rayhan Aditya dengan kemeja putih terbuka, membelakangi kamera',
     note: 'Mahasiswa Informatika di Universitas Negeri Malang, semester enam. Saya membangun antarmuka dan game-game kecil, dan bagian paling menariknya ada di titik temu keduanya.',
     metrics: [
       { value: '06', label: 'Semester · S1 Informatika' },
       { value: '02', label: 'Sertifikat · Cisco + IBLU' },
-      { value: '04', label: 'HKI · Kemenkumham RI' },
+      { value: '04', label: 'Copyrights · Kemenkumham RI' },
     ],
     scroll: 'Gulir',
   },
-  ticker: ['Web app', 'Game', 'Video animasi penjelas', 'AI tools', 'Sistem realtime', 'Alat belajar'],
+  ticker: ['Web app', 'Game', 'Aplikasi mobile', 'AI tools', 'Sistem realtime', 'Alat belajar'],
   work: {
     section: 'Karya pilihan',
     headingPre: 'Yang saya buat, ',
@@ -327,7 +330,7 @@ const id: Texts = {
     headingAccent: 'punya karakter',
     headingRest: ', bukan cuma berfungsi.',
     paragraphs: [
-      'Saya mahasiswa Informatika di Universitas Negeri Malang, sekarang di semester enam. Sebagian besar yang saya bisa saya bangun di atas materi kuliah: antarmuka yang merespons, game-game kecil, dan eksperimen dengan AI. Salah satu eksperimen itu — watermark tak kasatmata yang menelusuri bocoran dokumen ke satu penerima — jadi juara tiga jalur kriptografi CAPSTONE 2026, kompetisi proyek mahasiswa di jurusan, dan empat karya saya terdaftar sebagai hak cipta.',
+      'Saya mahasiswa Informatika di Universitas Negeri Malang, sekarang di semester enam. Sebagian besar yang saya bisa saya bangun di atas materi kuliah: antarmuka yang merespons, game-game kecil, dan eksperimen dengan AI. Salah satu eksperimen itu — watermark tak kasatmata yang menelusuri bocoran dokumen ke satu penerima — jadi juara tiga jalur kriptografi dan keamanan data CAPSTONE 2026, kompetisi proyek mahasiswa di jurusan, dan empat karya saya terdaftar sebagai hak cipta.',
       'Saya belum pernah magang, jadi itu yang saya cari: tim tempat saya bisa mengirim pekerjaan nyata dan diberi tahu kalau hasilnya belum cukup bagus. Sambil menunggu, saya jaga tempo — prototipe dulu, poles kemudian. Pengalaman terdekat: satu semester jadi QA dan kontributor kode di platform belajar matematika yang sudah live, tempat saya mencatat sebelas temuan lalu memperbaiki sebagian besarnya.',
     ],
     facts: [
@@ -354,7 +357,7 @@ const id: Texts = {
     {
       period: 'Okt–Nov 2026',
       role: 'QA & Kontributor Kode — Numora',
-      note: 'Manual QA dan 17 commit di platform matematika Next.js/NestJS yang sudah live (hellonumora.com): sebelas temuan tercatat, lalu sebagian besar saya perbaiki.',
+      note: 'QA manual dan 17 commit di platform matematika Next.js/NestJS yang sudah live (hellonumora.com): sebelas temuan tercatat, lalu sebagian besar saya perbaiki.',
     },
     {
       period: 'Nov 2026',
@@ -484,6 +487,7 @@ function build(t: Texts) {
     nav: t.nav,
     intro: {
       section: t.intro.section,
+      accent: t.intro.accent,
       line1: t.intro.line1,
       line2: t.intro.line2,
       line3: t.intro.line3,
