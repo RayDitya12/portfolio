@@ -76,7 +76,7 @@ interface Texts {
 }
 
 const en: Texts = {
-  roles: ['CS student', 'Game + AI tinkerer', 'Interface craft'],
+  roles: ['CS student', 'Game + AI tinkerer', 'Interface Builder'],
   status: 'Open to internships — 2027',
   header: {
     sections: 'Sections',
@@ -110,7 +110,7 @@ const en: Texts = {
     section: 'Selected work',
     headingPre: 'Things I built, ',
     headingSoft: 'mostly at night',
-    some: 'Some of my works',
+    some: 'Some of my work',
     privateBadge: 'private',
     openNewTab: 'opens in a new tab',
   },
@@ -118,19 +118,19 @@ const en: Texts = {
     {
       kind: 'Education · Team production',
       blurb:
-        'A semester as QA and code contributor on a live math-learning platform: eleven tracked findings, then fixes for most of them — seventeen commits across a Next.js and NestJS monorepo.',
+        'A semester as a QA tester and code contributor on a live math-learning platform: eleven findings logged, then fixes for most of them — seventeen commits to a Next.js and NestJS monorepo.',
       alt: 'Numora owl companion drawn from tangram shapes on a purple field',
     },
     {
       kind: 'Desktop app · Python',
       blurb:
-        'An offline desktop app that renders Manim-style animated text videos from a form: pick a style, press Generate, download. Ships its own Python, Manim and FFmpeg; interface in English and Indonesian.',
+        'An offline desktop app that renders Manim-style animated text videos through a simple form: pick a style, hit Generate, download. Bundles Python, Manim and FFmpeg; interface in English and Indonesian.',
       alt: 'Manim Made Simple title card with the Mms mark and the tagline Animated text videos, no coding needed',
     },
     {
       kind: 'Realtime · Web app',
       blurb:
-        'Study rooms joined by a six-character code: one server-owned Pomodoro timer, presence that survives a refresh, and a YouTube feed that stays in step on every screen.',
+        'Study rooms joined by a six-character code: one server-owned Pomodoro timer, presence that survives a refresh, and YouTube playback that stays in sync on every screen.',
       alt: 'StudyRoom lobby with create-room and join-room panels beside a preview of a live room',
     },
     {
@@ -142,19 +142,19 @@ const en: Texts = {
     {
       kind: 'Mobile · Gamification',
       blurb:
-        'A reef-recovery app built on the Octalysis framework to pull people off single-use plastic, with coral drawn by CustomPainter and animated in fragment shaders.',
+        'A reef-recovery app built on the Octalysis framework to nudge people away from single-use plastic, with coral drawn by CustomPainter and animated in fragment shaders.',
       alt: 'Four Terumbu Kita phone screens: reef home, daily missions, community and measured impact',
     },
     {
       kind: 'Security · Python',
       blurb:
-        'A fingerprint per recipient, baked into a document image without changing how it looks, so a leaked copy of teaching material traces back to one receiver.',
+        'A fingerprint per recipient, baked into a document image without changing how it looks, so a leaked copy of teaching material traces back to the recipient it was sent to.',
       alt: 'Pelacak Bocor web form issuing watermarked material for a list of recipients',
     },
     {
       kind: 'Game · Browser',
       blurb:
-        'Satire on engagement loops: decision cards played over a living pixel-art diorama. Sixty-three thousand headless runs to tune the burn-out curve.',
+        'A satire of engagement loops: decision cards played over a living pixel-art diorama. 63,000 headless runs to tune the burnout curve.',
       alt: 'ChurnNBurn title screen lit over a pixel-art office block at night, with start and credits buttons',
     },
     {
@@ -197,11 +197,11 @@ const en: Texts = {
     {
       period: 'Oct–Nov 2026',
       role: 'QA & Contributor — Numora',
-      note: 'Manual QA and 17 commits on a live Next.js/NestJS math platform (hellonumora.com): eleven tracked findings, then fixes for most of them.',
+      note: 'Manual QA and 17 commits on a live Next.js/NestJS math platform (hellonumora.com): eleven findings logged, then fixes for most of them.',
     },
     {
       period: 'Nov 2026',
-      role: '3rd Winner — CAPSTONE 2026',
+      role: 'Third Place — CAPSTONE 2026',
       note: 'Pelacak Bocor placed third in the cryptography & data security track of the department’s student project competition.',
     },
     {
@@ -233,7 +233,7 @@ const en: Texts = {
 }
 
 const id: Texts = {
-  roles: ['Mahasiswa Informatika', 'Peracik Game + AI', 'Perancang Antarmuka'],
+  roles: ['Mahasiswa Informatika', 'Peracik Game + AI', 'Pengembang Antarmuka'],
   status: 'Terbuka untuk magang — 2027',
   header: {
     sections: 'Bagian',
@@ -250,13 +250,13 @@ const id: Texts = {
   intro: {
     section: 'Intro',
     line1: 'Merancang',
-    line2: 'yang layak',
-    line3: 'dimainkan',
+    line2: 'sesuatu yang',
+    line3: 'bisa dimainkan',
     coverLabel: 'Sampul',
     coverAlt: 'Rayhan Aditya dengan kemeja putih terbuka, membelakangi kamera',
     note: 'Mahasiswa Informatika di Universitas Negeri Malang, semester enam. Saya membangun antarmuka dan game-game kecil, dan bagian paling menariknya ada di titik temu keduanya.',
     metrics: [
-      { value: '06', label: 'Semester · S1 TI' },
+      { value: '06', label: 'Semester · S1 Informatika' },
       { value: '02', label: 'Sertifikat · Cisco + IBLU' },
       { value: '04', label: 'HKI · Kemenkumham RI' },
     ],
@@ -266,8 +266,8 @@ const id: Texts = {
   work: {
     section: 'Karya pilihan',
     headingPre: 'Yang saya buat, ',
-    headingSoft: 'mayoritas malam hari',
-    some: 'Beberapa karya',
+    headingSoft: 'kebanyakan di malam hari',
+    some: 'Beberapa karya saya',
     privateBadge: 'belum publik',
     openNewTab: 'dibuka di tab baru',
   },
@@ -311,7 +311,7 @@ const id: Texts = {
     {
       kind: 'Game · Browser',
       blurb:
-        'Satire atas engagement loop: kartu-kartu keputusan dimainkan di atas diorama pixel-art yang hidup. Enam puluh tiga ribu headless run dipakai untuk menyetel kurva burn-out-nya.',
+        'Satire atas engagement loop: kartu-kartu keputusan dimainkan di atas diorama pixel-art yang hidup. 63.000 headless run dipakai untuk menyetel kurva burnout-nya.',
       alt: 'Layar judul ChurnNBurn menyala di atas perkantoran pixel-art pada malam hari, dengan tombol mulai dan kredit',
     },
     {
@@ -324,16 +324,16 @@ const id: Texts = {
   about: {
     section: 'Tentang',
     headingPre: 'Saya membuat software yang ',
-    headingAccent: 'terasa',
-    headingRest: ' sesuatu, bukan sekadar berfungsi.',
+    headingAccent: 'punya karakter',
+    headingRest: ', bukan cuma berfungsi.',
     paragraphs: [
-      'Saya mahasiswa Informatika di Universitas Negeri Malang, sekarang di semester enam. Sebagian besar yang saya bisa saya bangun di atas materi kuliah: antarmuka yang merespons, game-game kecil, dan eksperimen dengan AI. Salah satu eksperimen itu — watermark tak terlihat yang menelusuri bocoran dokumen ke satu penerima — jadi juara tiga jalur kriptografi CAPSTONE 2026, kompetisi proyek mahasiswa di jurusan, dan empat karya saya terdaftar sebagai hak cipta.',
+      'Saya mahasiswa Informatika di Universitas Negeri Malang, sekarang di semester enam. Sebagian besar yang saya bisa saya bangun di atas materi kuliah: antarmuka yang merespons, game-game kecil, dan eksperimen dengan AI. Salah satu eksperimen itu — watermark tak kasatmata yang menelusuri bocoran dokumen ke satu penerima — jadi juara tiga jalur kriptografi CAPSTONE 2026, kompetisi proyek mahasiswa di jurusan, dan empat karya saya terdaftar sebagai hak cipta.',
       'Saya belum pernah magang, jadi itu yang saya cari: tim tempat saya bisa mengirim pekerjaan nyata dan diberi tahu kalau hasilnya belum cukup bagus. Sambil menunggu, saya jaga tempo — prototipe dulu, poles kemudian. Pengalaman terdekat: satu semester jadi QA dan kontributor kode di platform belajar matematika yang sudah live, tempat saya mencatat sebelas temuan lalu memperbaiki sebagian besarnya.',
     ],
     facts: [
       { k: 'Kuliah', v: 'S1 Teknik Informatika, UM' },
       { k: 'Semester', v: '06' },
-      { k: 'Penghargaan', v: 'CAPSTONE 2026 · juara 3' },
+      { k: 'Penghargaan', v: 'CAPSTONE 2026 · juara ketiga' },
       { k: 'Sertifikasi', v: 'Cisco IT Essentials 8 · IBLU Data Analyst' },
       { k: 'Stack', v: 'TS · React · Node · Python · SQL' },
     ],
@@ -341,9 +341,9 @@ const id: Texts = {
   },
   skills: {
     section: 'Keahlian',
-    headingPre: 'Peralatan saya, ',
-    headingSoft: 'diurutkan berdasarkan fungsinya',
-    groups: ['Engineering', 'Backend & Data', 'Grafik & Gerak'],
+    headingPre: 'Yang saya pakai, ',
+    headingSoft: 'dikelompokkan berdasarkan bidangnya',
+    groups: ['Engineering', 'Backend & Data', 'Grafis & Animasi'],
   },
   experience: [
     {
@@ -353,12 +353,12 @@ const id: Texts = {
     },
     {
       period: 'Okt–Nov 2026',
-      role: 'QA & Kontributor — Numora',
+      role: 'QA & Kontributor Kode — Numora',
       note: 'Manual QA dan 17 commit di platform matematika Next.js/NestJS yang sudah live (hellonumora.com): sebelas temuan tercatat, lalu sebagian besar saya perbaiki.',
     },
     {
       period: 'Nov 2026',
-      role: 'Juara 3 — CAPSTONE 2026',
+      role: 'Juara Ketiga — CAPSTONE 2026',
       note: 'Pelacak Bocor juara tiga jalur kriptografi dan keamanan data di kompetisi proyek mahasiswa jurusan.',
     },
     {
@@ -384,7 +384,7 @@ const id: Texts = {
   ],
   contact: {
     section: 'Kontak',
-    headline: 'Ayo bikin sesuatu yang layak dimainkan',
+    headline: 'Ayo bikin sesuatu yang bisa dimainkan',
     lines: ['Terbuka untuk magang — Malang atau remote.'],
   },
 }
