@@ -35,8 +35,8 @@ export function Intro() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-end gap-x-4 gap-y-8 px-5 md:gap-x-8 md:px-8">
         <h1 className="display mega col-span-12 text-fg lg:col-span-8">
           <Line text={intro.line1} weight="bold" delay={0} />
-          <Line text={intro.line2} weight="medium" accent={intro.accent === 'line2'} delay={0.12} />
-          <Line text={intro.line3} weight="bold" accent={intro.accent === 'line3'} delay={0.24} trailing="." trailingColor="text-orange" />
+          <Line text={intro.line2} weight={intro.accent === 'line2' ? 'medium' : 'bold'} accent={intro.accent === 'line2'} delay={0.12} />
+          <Line text={intro.line3} weight={intro.accent === 'line3' ? 'medium' : 'bold'} accent={intro.accent === 'line3'} delay={0.24} trailing="." trailingColor="text-orange" />
         </h1>
 
         <motion.div
